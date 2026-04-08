@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ULTRAVIOLET | KINETIC MONOLITH SPEC</title>
+<!-- Custom Tech Lightning Favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M40,90 L50,50 L20,50 L60,10 L50,50 L80,50 Z' fill='%23ae8dff'/></svg>" />
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&amp;family=Space+Grotesk:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed": "#ae8dff",
+                      "on-background": "#ffffff",
+                      "surface": "#0e0e0e",
+                      "secondary-dim": "#bb87f1",
+                      "background": "#0e0e0e",
+                      "inverse-surface": "#fcf8f8",
+                      "on-tertiary-fixed-variant": "#701039",
+                      "surface-tint": "#ba9eff",
+                      "outline-variant": "#494847",
+                      "primary-dim": "#8455ef",
+                      "secondary": "#c08cf7",
+                      "surface-dim": "#0e0e0e",
+                      "surface-variant": "#262626",
+                      "surface-container-high": "#201f1f",
+                      "surface-bright": "#2c2c2c",
+                      "on-secondary-fixed-variant": "#69379c",
+                      "on-primary-fixed-variant": "#370086",
+                      "on-secondary-container": "#e3c4ff",
+                      "on-surface": "#ffffff",
+                      "secondary-fixed": "#e4c6ff",
+                      "inverse-primary": "#6e3bd7",
+                      "on-primary-container": "#2b006e",
+                      "inverse-on-surface": "#565554",
+                      "tertiary-container": "#fd81a8",
+                      "secondary-container": "#5e2c91",
+                      "on-tertiary-fixed": "#380018",
+                      "tertiary": "#ff97b5",
+                      "on-surface-variant": "#adaaaa",
+                      "on-primary-fixed": "#000000",
+                      "tertiary-fixed": "#ff8eb0",
+                      "surface-container-highest": "#262626",
+                      "tertiary-fixed-dim": "#f67ca3",
+                      "secondary-fixed-dim": "#dab4ff",
+                      "surface-container": "#1a1919",
+                      "on-error-container": "#ffb2b9",
+                      "outline": "#777575",
+                      "on-tertiary-container": "#59002a",
+                      "on-primary": "#39008c",
+                      "surface-container-low": "#131313",
+                      "error-container": "#a70138",
+                      "primary-fixed-dim": "#a27cff",
+                      "on-tertiary": "#6a0934",
+                      "on-secondary-fixed": "#4b147d",
+                      "error": "#ff6e84",
+                      "tertiary-dim": "#f0779d",
+                      "primary-container": "#ae8dff",
+                      "primary": "#ba9eff",
+                      "error-dim": "#d73357",
+                      "on-error": "#490013",
+                      "surface-container-lowest": "#000000",
+                      "on-secondary": "#390068"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0px",
+                      "lg": "0px",
+                      "xl": "0px",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Syncopate", "sans-serif"],
+                      "body": ["Space Grotesk", "sans-serif"],
+                      "label": ["Space Grotesk", "sans-serif"]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0e0e0e;
+            color: #ffffff;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+        .tech-grid {
+            background-image: 
+                linear-gradient(to right, rgba(73, 72, 71, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(73, 72, 71, 0.1) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .grain-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+        .cyber-clip-primary {
+            clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+        }
+        .scanline {
+            background: linear-gradient(to bottom, transparent 50%, rgba(186, 158, 255, 0.05) 51%);
+            background-size: 100% 4px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background selection:bg-primary selection:text-on-primary">
+<!-- Tech Grid Layer -->
+<div class="fixed inset-0 tech-grid z-0"></div>
+<div class="fixed inset-0 grain-overlay z-1"></div>
+<!-- Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-[#0e0e0e]/60 backdrop-blur-xl border-b border-[#ba9eff]/20 shadow-[0_0_20px_rgba(186,158,255,0.1)]">
+<div class="flex justify-between items-center px-6 py-4 max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#ba9eff]" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+<span class="text-xl font-bold tracking-[0.3em] text-[#ffffff] font-headline uppercase">ULTRAVIOLET</span>
+</div>
+<div class="hidden md:flex gap-8 items-center font-label text-[10px] tracking-[0.2em] font-bold">
+<a class="text-[#ba9eff] border-b-2 border-[#ba9eff] hover:text-[#ba9eff] transition-all duration-300" href="#">TELEMETRY</a>
+<a class="text-[#ffffff] opacity-70 hover:text-[#ba9eff] hover:bg-[#ba9eff]/10 transition-all duration-300" href="#">AVIONICS</a>
+<a class="text-[#ffffff] opacity-70 hover:text-[#ba9eff] hover:bg-[#ba9eff]/10 transition-all duration-300" href="#">PILOT PORTAL</a>
+<a class="text-[#ffffff] opacity-70 hover:text-[#ba9eff] hover:bg-[#ba9eff]/10 transition-all duration-300" href="#">LEGAL</a>
+</div>
+<button id="menu-btn" class="md:hidden flex items-center justify-center p-2 text-[#ba9eff] hover:bg-[#ba9eff]/10 rounded transition-colors z-50">
+    <span class="material-symbols-outlined" id="menu-icon">menu</span>
+</button>
+</div>
+</nav>
+<main class="relative z-10">
+<!-- Hero Section -->
+<section class="relative h-screen flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0">
+<img class="w-full h-full object-cover grayscale brightness-50" data-alt="Futuristic sharp-angled electric motorcycle in a dark high-tech hangar with purple neon accents and industrial atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGuq1Tum73LSFX21AZgVJDUJ1zR2Q-tbXiM0RIpojED3OFz1622dAseyAiUSkfg39M9mu0RoY9HhZu-kmiHGUJCff-rEpX36yMtLN08dabyAEi3izH6o3GHsLvtVedSMU9MzTVj5_Vj3WiyLBm6na3Fhf3C1m1R6XBxwnDEcZQCDIs-k5a1C9VQEpNT8DaE81fgNI0ngp44MTQnldrRJNFMqjXX21TyD1aegY3hy9wEc0NtK9vGg62IY_nV2rTu68ahzGY8UecZo41"/>
+<div class="absolute inset-0 scanline"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+</div>
+<!-- Tactical HUD Overlay -->
+<div class="absolute inset-0 flex flex-col justify-between p-12 pointer-events-none">
+<div class="flex justify-between items-start"></div>
+<div class="flex flex-col items-center mb-24">
+<div class="relative mb-6">
+<h1 class="text-5xl md:text-8xl font-headline text-white tracking-[0.2em] relative z-10 text-center">F77 MACH 2</h1>
+</div>
+<p class="text-primary font-label tracking-[0.4em] text-sm md:text-base uppercase">Kinetic Monolith Specification</p>
+</div>
+<div class="flex justify-between items-end">
+<div class="p-4 border-l border-b border-primary/40 bg-surface/40 backdrop-blur-md">
+<p class="text-[10px] font-bold tracking-widest text-primary uppercase">Vector Lock</p>
+<div class="w-32 h-1 bg-surface-container-highest mt-2 relative">
+<div class="absolute left-0 top-0 h-full w-3/4 bg-primary"></div>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="px-8 py-4 bg-primary text-on-primary font-bold tracking-widest text-xs cyber-clip-primary pointer-events-auto hover:bg-primary-dim transition-all">RESERVE PILOT SLOT</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Performance Metrics -->
+<section class="bg-surface-container-low py-16 border-y border-outline-variant/10">
+<div class="max-w-screen-2xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+<div class="flex flex-col items-center md:items-start p-6 border-l-2 border-primary/20">
+<span class="text-[10px] font-bold tracking-[0.3em] text-primary mb-2 uppercase">MAX VELOCITY</span>
+<h2 class="text-5xl font-headline text-white">152 <span class="text-xl opacity-40">KM/H</span></h2>
+</div>
+<div class="flex flex-col items-center md:items-start p-6 border-l-2 border-primary/20">
+<span class="text-[10px] font-bold tracking-[0.3em] text-primary mb-2 uppercase">ACCELERATION</span>
+<h2 class="text-5xl font-headline text-white">2.9 <span class="text-xl opacity-40">SEC</span></h2>
+</div>
+<div class="flex flex-col items-center md:items-start p-6 border-l-2 border-primary/20">
+<span class="text-[10px] font-bold tracking-[0.3em] text-primary mb-2 uppercase">PEAK TORQUE</span>
+<h2 class="text-5xl font-headline text-white">100 <span class="text-xl opacity-40">NM</span></h2>
+</div>
+<div class="flex flex-col items-center md:items-start p-6 border-l-2 border-primary/20">
+<span class="text-[10px] font-bold tracking-[0.3em] text-primary mb-2 uppercase">RANGE</span>
+<h2 class="text-5xl font-headline text-white">307 <span class="text-xl opacity-40">KM</span></h2>
+</div>
+</div>
+</section>
+<!-- Feature Grid -->
+<section class="py-24 px-6 max-w-screen-2xl mx-auto">
+<div class="flex flex-col md:flex-row gap-12 items-center mb-24">
+<div class="md:w-1/2">
+<h3 class="text-3xl md:text-5xl font-headline mb-6 tracking-widest text-white">AVIATION GRADE<br/>ENGINEERING</h3>
+<p class="text-on-surface-variant max-w-lg leading-relaxed">The F77 is not built. It is deployed. Every component is machined from aerospace-grade aluminum, designed to withstand G-forces typical of fighter interceptors.</p>
+</div>
+<div class="md:w-1/2 grid grid-cols-1 gap-6">
+<!-- Glassmorphic Cards -->
+<div class="p-8 bg-surface-container/30 backdrop-blur-xl border border-white/5 hover:border-primary/40 transition-colors group">
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 flex items-center justify-center bg-primary/10 text-primary group-hover:bg-primary group-hover:text-on-primary transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<h4 class="font-bold tracking-widest mb-1 text-white uppercase">ULTRA-CELL MODULE</h4>
+<p class="text-sm text-on-surface-variant">Proprietary thermal management system for consistent power delivery.</p>
+</div>
+</div>
+</div>
+<div class="p-8 bg-surface-container/30 backdrop-blur-xl border border-white/5 hover:border-primary/40 transition-colors group">
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 flex items-center justify-center bg-primary/10 text-primary group-hover:bg-primary group-hover:text-on-primary transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">memory</span>
+</div>
+<div>
+<h4 class="font-bold tracking-widest mb-1 text-white uppercase">AVIONICS V2.0</h4>
+<p class="text-sm text-on-surface-variant">Real-time edge computing for predictive traction control.</p>
+</div>
+</div>
+</div>
+<div class="p-8 bg-surface-container/30 backdrop-blur-xl border border-white/5 hover:border-primary/40 transition-colors group">
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 flex items-center justify-center bg-primary/10 text-primary group-hover:bg-primary group-hover:text-on-primary transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<div>
+<h4 class="font-bold tracking-widest mb-1 text-white uppercase">BALLISTIC ARBOR</h4>
+<p class="text-sm text-on-surface-variant">Reinforced frame structure capable of extreme torsional rigidity.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Product Grid -->
+<section class="py-24 bg-surface-container-lowest">
+<div class="max-w-screen-2xl mx-auto px-6">
+<div class="flex justify-between items-end mb-16">
+<h3 class="text-3xl font-headline tracking-widest text-white uppercase">THE FLEET</h3>
+<div class="h-[1px] flex-grow mx-8 bg-outline-variant/30 hidden md:block"></div>
+<p class="text-[10px] font-bold tracking-widest text-primary uppercase">Select Your Weapon</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- AIRSTRIKE -->
+<div class="group relative bg-surface-container border border-white/5 hover:border-primary/50 transition-all p-1">
+<div class="relative aspect-[4/5] overflow-hidden">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="Modern electric motorcycle with silver and white metallic finish in a brightly lit laboratory setting with reflections" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbrFTkABDrGTTO5aRm4iuKgf1svWjsSufgCHHb1dCq4aq3y9GwvP6HC29TpZXOsCpy2MyKKdJUlbPv5di6kuDDsXiAoVXDIx7E7dqjxY5x3QN7kh3cx-t9asDcE8fQttRS-p2tj5mLil5p7jp5BKufE4OtHVrYnVgi6OSdEf_Zs8v6zU3wluQpVOB66nbP0yt0ETijlS8BJosxnDB3n-NV8GSl440W1uu2lWrAkDT12L6oUFiiyg9a3HA3RGXq0RvUsIhUE1NcvI9n"/>
+<div class="absolute top-4 left-4 bg-primary px-3 py-1 text-[10px] font-bold text-on-primary tracking-widest">TACTICAL</div>
+</div>
+<div class="p-6">
+<h4 class="text-2xl font-headline text-white mb-2 tracking-widest">AIRSTRIKE</h4>
+<p class="text-sm text-on-surface-variant mb-6 font-light">Optimized for high-speed intercept maneuvers and urban agility.</p>
+<button class="w-full py-4 border border-primary/20 hover:bg-primary hover:text-on-primary transition-all text-[10px] font-bold tracking-[0.3em] cyber-clip-primary uppercase">CONFIGURE SPEC</button>
+</div>
+</div>
+<!-- LASER -->
+<div class="group relative bg-surface-container border border-white/5 hover:border-primary/50 transition-all p-1">
+<div class="relative aspect-[4/5] overflow-hidden">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="Close up of a motorcycle fuel tank area with complex wiring and glowing purple indicator lights in a dark garage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6IW0TDaQEYoIUxGRsKzwU5n_0FP7-LaD5rGzvzlVUjZOgkVJsnDcbFa88U8vkjelYepJCRExjAtQd1eV5zU4U8SDjjdCQIjuOAqnrLcBJXv8rQuRM-DLtxQ5mQD_TDICGBxvjZgPxZSu4w8HoNz6ZIzmS0BT7S8WA4qnfn_XhRWaEFUXA-DtsmXUCZxVTomBE8il_HkvKTTvZgNxI9Uu7acxeCJpbSQyrnNA02L83ROcLhKrBMjwVsQ1y4Yo3aSITnijM3uoPeA3z"/>
+<div class="absolute top-4 left-4 bg-tertiary px-3 py-1 text-[10px] font-bold text-on-tertiary-container tracking-widest">KINETIC</div>
+</div>
+<div class="p-6">
+<h4 class="text-2xl font-headline text-white mb-2 tracking-widest">LASER</h4>
+<p class="text-sm text-on-surface-variant mb-6 font-light">The pinnacle of efficiency. Precision balanced for long-range deployment.</p>
+<button class="w-full py-4 border border-primary/20 hover:bg-primary hover:text-on-primary transition-all text-[10px] font-bold tracking-[0.3em] cyber-clip-primary uppercase">CONFIGURE SPEC</button>
+</div>
+</div>
+<!-- SHADOW -->
+<div class="group relative bg-surface-container border border-white/5 hover:border-primary/50 transition-all p-1">
+<div class="relative aspect-[4/5] overflow-hidden">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="Matte black motorcycle with aggressive sharp lines parked at night under a single spotlight with heavy shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjLqBrcy-cmCkBffSDcQyADltulbV5b8sBK_xd_7YnBvAG4MU9KHckTiOtrYraDBplxSzhn4wmawumuRxBmdiORgO2JMgQJrtTksd_qJEOzFERzUC23pjEwJD4uPWeOzJ5-KywXhXZSRySDJVqPWWle3Q07IQwokBsaKIddeLzHXeqih5LHb4iVX-G2N1yHxmyJDW2zwhn-A8dU_5xjG-dSNw1CvRA9PVcAGq7B28P4XVsm83NxY81Dy83ieyzxSMHNiLgVVRTmbe0"/>
+<div class="absolute top-4 left-4 bg-white px-3 py-1 text-[10px] font-bold text-black tracking-widest">STEALTH</div>
+</div>
+<div class="p-6">
+<h4 class="text-2xl font-headline text-white mb-2 tracking-widest">SHADOW</h4>
+<p class="text-sm text-on-surface-variant mb-6 font-light">Blacked-out aesthetic with upgraded torque vectoring algorithms.</p>
+<button class="w-full py-4 border border-primary/20 hover:bg-primary hover:text-on-primary transition-all text-[10px] font-bold tracking-[0.3em] cyber-clip-primary uppercase">CONFIGURE SPEC</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="relative z-10 bg-[#0e0e0e] border-t border-[#262626] pt-20 pb-12 px-8">
+<div class="w-full max-w-screen-2xl mx-auto flex flex-col gap-16">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-12 text-sm text-on-surface-variant font-light">
+        <div class="space-y-6">
+            <div class="flex items-center gap-4 text-white">
+                <span class="material-symbols-outlined text-[#ba9eff]">rocket_launch</span>
+                <span class="text-[#ffffff] font-bold tracking-[0.2em] font-headline">ULTRAVIOLET</span>
+            </div>
+            <p class="text-[#ffffff]/50 font-['Space_Grotesk'] max-w-[250px] leading-relaxed">
+                Pioneering the future of high-performance electric mobility with kinetic monolith specs and aerospace engineering.
+            </p>
+        </div>
+        <div class="space-y-6">
+            <h4 class="text-white font-headline tracking-widest font-bold text-xs">AEROSPACE</h4>
+            <div class="flex flex-col gap-4 font-['Space_Grotesk'] text-[11px] tracking-widest uppercase">
+                <a href="#" class="text-[#ffffff]/50 hover:text-[#ba9eff] transition-colors w-fit">MACH 2 SPEC</a>
+                <a href="#" class="text-[#ffffff]/50 hover:text-[#ba9eff] transition-colors w-fit">F99 CONCEPT</a>
+                <a href="#" class="text-[#ffffff]/50 hover:text-[#ba9eff] transition-colors w-fit">ACCESSORIES</a>
+            </div>
+        </div>
+        <div class="space-y-6">
+            <h4 class="text-white font-headline tracking-widest font-bold text-xs">COMPANY</h4>
+            <div class="flex flex-col gap-4 font-['Space_Grotesk'] text-[11px] tracking-widest uppercase">
+                <a href="#" class="text-[#ffffff]/50 hover:text-[#ba9eff] transition-colors w-fit">ABOUT US</a>
+                <a href="#" class="text-[#ffffff]/50 hover:text-[#ba9eff] transition-colors w-fit">INVESTORS</a>
+                <a href="#" class="text-[#ffffff]/50 hover:text-[#ba9eff] transition-colors w-fit">CAREERS</a>
+            </div>
+        </div>
+        <div class="space-y-6">
+            <h4 class="text-white font-headline tracking-widest font-bold text-xs">MISSION CONTROL</h4>
+            <div class="flex gap-4">
+                <a href="#" class="w-10 h-10 rounded-full border border-[#262626] flex items-center justify-center text-[#ba9eff] hover:bg-[#ba9eff] hover:text-[#0e0e0e] transition-all">
+                    <span class="material-symbols-outlined text-[18px]">public</span>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full border border-[#262626] flex items-center justify-center text-[#ba9eff] hover:bg-[#ba9eff] hover:text-[#0e0e0e] transition-all">
+                    <span class="material-symbols-outlined text-[18px]">mail</span>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full border border-[#262626] flex items-center justify-center text-[#ba9eff] hover:bg-[#ba9eff] hover:text-[#0e0e0e] transition-all">
+                    <span class="material-symbols-outlined text-[18px]">emergency_share</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="pt-8 border-t border-[#262626] flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex flex-wrap justify-center md:justify-start gap-8 font-['Space_Grotesk'] text-[10px] tracking-widest uppercase">
+            <a class="text-[#ffffff]/40 hover:text-[#ff97b5] transition-colors" href="#">TELEMETRY</a>
+            <a class="text-[#ffffff]/40 hover:text-[#ff97b5] transition-colors" href="#">AVIONICS</a>
+            <a class="text-[#ffffff]/40 hover:text-[#ff97b5] transition-colors" href="#">PILOT PORTAL</a>
+            <a class="text-[#ffffff]/40 hover:text-[#ff97b5] transition-colors" href="#">LEGAL</a>
+        </div>
+        <div class="text-[#ffffff]/40 text-[8px] tracking-[0.3em] text-center md:text-right font-['Space_Grotesk'] uppercase">
+            © 2026 ULTRAVIOLET AUTOMOTIVE. ALL RIGHTS RESERVED.
+        </div>
+    </div>
+</div>
+</footer>
+
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu" class="fixed inset-0 bg-[#0e0e0e]/95 backdrop-blur-2xl z-40 transform translate-x-full transition-transform duration-500 pt-24 px-8 border-l border-[#ba9eff]/20">
+    <div class="flex flex-col gap-8 text-xl font-headline tracking-[0.2em] font-bold">
+        <a class="text-[#ba9eff] hover:text-white transition-colors" href="#">TELEMETRY</a>
+        <a class="text-[#ffffff] opacity-70 hover:opacity-100 hover:text-[#ba9eff] transition-colors" href="#">AVIONICS</a>
+        <a class="text-[#ffffff] opacity-70 hover:opacity-100 hover:text-[#ba9eff] transition-colors" href="#">PILOT PORTAL</a>
+        <a class="text-[#ffffff] opacity-70 hover:opacity-100 hover:text-[#ba9eff] transition-colors" href="#">LEGAL</a>
+    </div>
+</div>
+
+<script src="JS/main.js"></script>
+</body></html>
